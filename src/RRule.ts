@@ -9,7 +9,7 @@ import {
   type ToTextOptions,
 } from '@rrulenet/core/text';
 
-import { cloneDate, collectDateOccurrences, isValidDate } from './dateutil.js';
+import { cloneDate, collectAllDates, collectDateOccurrences, isValidDate } from './dateutil.js';
 import { parseText as parseNaturalLanguageText } from './parseText.js';
 import type { Options } from './types.js';
 import { Frequency } from './types.js';
@@ -96,7 +96,7 @@ export class RRule {
     }
     const values = !this.noCache && this.allCache
       ? this.allCache
-      : this.source.all().map(zdtToDate);
+      : collectAllDates(this.source);
     if (!this.noCache && !this.allCache) this.allCache = values;
     return values;
   }

@@ -1,6 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Temporal } from 'temporal-polyfill';
+import { RuleSource } from '@rrulenet/core/engine';
 import { RRule, RRuleSet, rrulestr } from '../dist/index.js';
+
+function weeklySpec(stamp) {
+  const dtstart = Temporal.Instant.fromEpochNanoseconds(stamp).toZonedDateTimeISO('UTC');
+  return { dtstart, tzid: 'UTC', freq: 'WEEKLY', wkst: 0, interval: 1, count: 1,
+    byweekday: [{ weekday: dtstart.dayOfWeek - 1 }] };
+}
+
+test('classic UTC all() floors at millisecond boundaries and preserves uncached Date ownership', () => {
+  for (const [stamp, ms] of [
+    [-1_000_001n, -2], [-1_000_000n, -1], [-999_999n, -1], [-1n, -1],
+    [0n, 0], [1n, 0], [999_999n, 0], [1_000_000n, 1],
+    [20_000_000_000_000_123_456n, 20_000_000_000_000],
+  ]) {
+    const spec = weeklySpec(stamp);
+    for (const rule of [RRule.fromSpec(spec, { noCache: true }),
+      RRuleSet.fromExpression({ kind: 'source', source: new RuleSource(spec) }, { noCache: true })]) {
+      const dates = rule.all();
+      assert.deepEqual(dates.map(Number), [ms]);
+      dates[0].setTime(42);
+      assert.deepEqual(rule.all().map(Number), [ms]);
+    }
+  }
+});
+
+test('set operations distinguish instants within one Date millisecond', () => {
+  const entry = stamp => ({ kind: 'source', source: new RuleSource(weeklySpec(stamp)) });
+  const include = { kind: 'union', expressions: [-1n, 0n, 1n, 0n].map(entry) };
+  assert.deepEqual(RRuleSet.fromExpression(include).all().map(Number), [-1, 0, 0]);
+  const difference = { kind: 'difference', include, exclude: entry(1n) };
+  assert.deepEqual(RRuleSet.fromExpression(difference).all().map(Number), [-1, 0]);
+});
 
 for (const sample of [
   { start: '20261025T013000', body: 'FREQ=HOURLY;COUNT=4', expected: ['2026-10-24T23:30:00.000Z', '2026-10-25T00:30:00.000Z', '2026-10-25T02:30:00.000Z', '2026-10-25T03:30:00.000Z'] },

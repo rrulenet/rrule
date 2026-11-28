@@ -23,6 +23,19 @@ export function isValidDate(date: Date): boolean {
   return date instanceof Date && !Number.isNaN(date.getTime());
 }
 
+export function collectAllDates(source: {
+  all(): Temporal.ZonedDateTime[];
+  allEpochNanoseconds?(): readonly bigint[] | undefined;
+}): Date[] {
+  const stamps = source.allEpochNanoseconds?.();
+  if (!stamps) return source.all().map(zdtToDate);
+  return stamps.map(stamp => {
+    // Temporal floors negative fractional milliseconds. BigInt division truncates toward zero.
+    const milliseconds = stamp < 0n ? (stamp + 1n) / 1_000_000n - 1n : stamp / 1_000_000n;
+    return new Date(Number(milliseconds));
+  });
+}
+
 export function collectDateOccurrences(
   values: Iterable<Temporal.ZonedDateTime>,
   callback: (value: Date, index: number) => boolean,

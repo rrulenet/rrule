@@ -7,7 +7,7 @@ import { formatRfcDate } from '@rrulenet/core/rule';
 import { describeSetExpression, isSetExpressionFullyConvertible, type ToTextOptions } from '@rrulenet/core/text';
 
 import { RRule } from './RRule.js';
-import { cloneDate, collectDateOccurrences, isValidDate } from './dateutil.js';
+import { cloneDate, collectAllDates, collectDateOccurrences, isValidDate } from './dateutil.js';
 
 export class RRuleSet extends RRule {
   public readonly _rrule: RRule[] = [];
@@ -120,7 +120,7 @@ export class RRuleSet extends RRule {
     }
     const values = !this.setNoCache && this.setAllCache
       ? this.setAllCache
-      : this.engine.all().map(zdtToDate);
+      : collectAllDates(this.engine);
     if (!this.setNoCache && !this.setAllCache) this.setAllCache = values;
     return values;
   }
