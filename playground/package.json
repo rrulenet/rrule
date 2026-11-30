@@ -13,9 +13,9 @@
     "test:browser": "node --test test/browser/*.test.mjs"
   },
   "dependencies": {
-    "@rrulenet/core": "0.2.3",
-    "@rrulenet/rrule": "0.2.3",
-    "temporal-polyfill": "1.0.8"
+    "@rrulenet/core": "0.2.4",
+    "@rrulenet/rrule": "0.2.4",
+    "temporal-polyfill": "1.0.9"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
