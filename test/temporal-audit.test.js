@@ -70,3 +70,29 @@ test('classic range callbacks stop within dense rules and sets', () => {
     assert.deepEqual(calls, [[first, 0], [first + 1000, 1]]);
   }
 });
+
+test('classic week 53 includes January dates even when DTSTART is in the new year', () => {
+  const start = new Date('2027-01-01T09:00:00Z');
+  for (const cache of [false, true]) {
+    const rule = rrulestr('DTSTART:20270101T090000Z\nRRULE:FREQ=YEARLY;BYWEEKNO=53;COUNT=1', { cache });
+    assert.deepEqual(rule.after(start, true), start);
+    assert.deepEqual(rule.before(start, true), start);
+    assert.deepEqual(rule.between(start, start, true), [start]);
+    assert.deepEqual(rule.all(), [start]);
+    assert.equal(rule.after(start), null);
+  }
+});
+
+test('classic Gregorian SKIP includes spillover at UNTIL and merges times before COUNT', () => {
+  const last = new Date('2026-03-31T09:00:00Z');
+  const backward = rrulestr('DTSTART:20260101T090000Z\nRRULE:RSCALE=GREGORIAN;FREQ=MONTHLY;BYMONTH=4;BYMONTHDAY=-31;SKIP=BACKWARD;UNTIL=20260331T090000Z');
+  assert.deepEqual(backward.between(last, last, true), [last]);
+  assert.deepEqual(backward.before(last, true), last);
+  assert.deepEqual(backward.after(last, true), last);
+  assert.deepEqual(backward.all(), [last]);
+
+  const forward = rrulestr('DTSTART:20260201T090000Z\nRRULE:RSCALE=GREGORIAN;FREQ=MONTHLY;BYMONTHDAY=1,31;SKIP=FORWARD;BYHOUR=9,15;BYSETPOS=1,-1;COUNT=2');
+  const expected = [new Date('2026-02-01T09:00:00Z'), new Date('2026-03-01T09:00:00Z')];
+  assert.deepEqual(forward.all(() => true), expected);
+  assert.deepEqual(forward.all(), expected);
+});
