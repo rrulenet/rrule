@@ -39,6 +39,13 @@ test('curated presets demonstrate stable contract cases', () => {
   assert(days(preview(fixture('school-days'))).includes('2026-09-21'));
 });
 
+test('month-end billing and numbered weeks retain dates across calendar boundaries', () => {
+  assert.deepEqual(days(preview(fixture('month-end-billing'), { limit: 4 })),
+    ['2026-01-31', '2026-02-28', '2026-03-31', '2026-04-30']);
+  const rule = 'DTSTART:20270102T090000Z\nRRULE:FREQ=YEARLY;BYWEEKNO=-1;BYDAY=SA;COUNT=2';
+  assert.deepEqual(days(preview(rule)), ['2027-01-02', '2028-01-01']);
+});
+
 test('links round trip multiline input, offsets and preview size', () => {
   const text = 'DTSTART;TZID="+05:30":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2\nEXDATE:20260101T033000Z';
   const url = shareURL('https://example.test/rrule/#workspace', text, 24, null);

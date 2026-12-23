@@ -13,8 +13,8 @@
     "test:browser": "node --test test/browser/*.test.mjs"
   },
   "dependencies": {
-    "@rrulenet/core": "0.2.4",
-    "@rrulenet/rrule": "0.2.4",
+    "@rrulenet/core": "0.2.5",
+    "@rrulenet/rrule": "0.2.5",
     "temporal-polyfill": "1.0.9"
   },
   "devDependencies": {
