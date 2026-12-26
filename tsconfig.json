@@ -6,6 +6,7 @@
     "strict": true,
     "declaration": true,
     "sourceMap": true,
+    "inlineSources": false,
     "outDir": "dist",
     "rootDir": "src",
     "skipLibCheck": true
