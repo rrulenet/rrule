@@ -1,6 +1,6 @@
 {
   "name": "@rrulenet/rrule",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Classic rrule.js-style recurrence API, backed by a maintained engine built for production scheduling.",
   "license": "MIT",
   "type": "module",
@@ -47,7 +47,7 @@
     "playground:preview": "npm --prefix playground run preview --workspaces=false"
   },
   "dependencies": {
-    "@rrulenet/core": "^0.2.5"
+    "@rrulenet/core": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
