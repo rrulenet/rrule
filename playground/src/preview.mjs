@@ -1,5 +1,4 @@
 import { RRuleSet, rrulestr } from '@rrulenet/rrule';
-import { Temporal } from 'temporal-polyfill';
 import { maximumInput, previewSizes, unfold } from './model.mjs';
 
 function boundary(value, zone) {

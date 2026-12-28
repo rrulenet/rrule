@@ -14,11 +14,10 @@ const result = await build({
   ...common,
   entryPoints: ['src/browser-worker.mjs'],
   outfile: fileURLToPath(new URL('engine.js', out)),
-  // Use full calendar support when the browser falls back to the polyfill.
-  alias: { 'temporal-polyfill': 'temporal-polyfill/full' },
   metafile: true,
 });
 const modules = Object.keys(result.metafile.inputs);
+assert(!modules.some(path => path.includes('temporal-polyfill/')), 'Previews must use native Temporal.');
 assert(modules.some(path => path.includes('node_modules/@rrulenet/rrule/')), 'The bundle must use the pinned registry package.');
 assert(!modules.some(path => /(^|\/)src\/(RRule|RuleSource)\./.test(path)), 'Local library source leaked into the playground.');
 await build({ ...common, entryPoints: ['src/app.mjs'], outfile: fileURLToPath(new URL('app.js', out)),
