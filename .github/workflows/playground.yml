@@ -46,6 +46,10 @@ jobs:
           cache-dependency-path: playground/package-lock.json
       - run: npm ci --ignore-scripts --workspaces=false
       - run: npm install --global agent-browser@0.43.0
-      - run: agent-browser install --with-deps
+      - name: Use Chrome from the runner image
+        run: |
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "AGENT_BROWSER_EXECUTABLE_PATH=$chrome" >> "$GITHUB_ENV"
       - run: npm run build
       - run: npm run test:browser
