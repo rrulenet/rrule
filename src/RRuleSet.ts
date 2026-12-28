@@ -1,5 +1,3 @@
-import { Temporal } from 'temporal-polyfill';
-
 import { QueryMethodsSource } from '@rrulenet/core';
 import { DateSource, SetEngine, type SetExpression } from '@rrulenet/core/engine';
 import { dateToZdt, zdtToDate } from '@rrulenet/core/time';

@@ -1,5 +1,6 @@
+/// <reference lib="esnext.temporal" preserve="true" />
+
 import { zdtToDate } from '@rrulenet/core/time';
-import type { Temporal } from 'temporal-polyfill';
 
 export function datetime(
   year: number,

@@ -20,3 +20,15 @@ test('published source maps retain local mappings without embedding TypeScript',
     assert.ok(js.trimEnd().endsWith(`//# sourceMappingURL=${file}`), file);
   }
 });
+
+test('the published package has no direct Temporal dependency in code or declarations', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const dist = new URL('../dist/', import.meta.url);
+  const external = /temporal-(polyfill|spec|utils)|@js-temporal\/polyfill/;
+  assert.doesNotMatch(Object.keys(pkg.dependencies).join(' '), external);
+  for (const file of readdirSync(dist, { recursive: true })) {
+    if (/\.(m?js|d\.m?ts)$/.test(file)) {
+      assert.doesNotMatch(readFileSync(new URL(file, dist), 'utf8'), external, file);
+    }
+  }
+});

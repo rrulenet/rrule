@@ -47,14 +47,13 @@
     "playground:preview": "npm --prefix playground run preview --workspaces=false"
   },
   "dependencies": {
-    "@rrulenet/core": "^0.2.5",
-    "temporal-polyfill": "^1.0.9"
+    "@rrulenet/core": "^0.2.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=26.0.0"
   }
 }

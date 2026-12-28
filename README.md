@@ -44,8 +44,11 @@ see [`@rrulenet/recurrence`](https://github.com/rrulenet/recurrence).
 npm install @rrulenet/rrule
 ```
 
-Requires Node.js 20 or later when used with Node. Native Temporal is used where
-available; the included polyfill covers other runtimes.
+Use Node.js 26 or later, or a browser or server runtime with native
+`globalThis.Temporal`. The library no longer loads a fallback. TypeScript
+consumers need TypeScript 6.0 or later and can keep an ES2022 target.
+
+The classic API continues to accept and return JavaScript `Date` values.
 
 ## Getting started
 

@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Temporal } from 'temporal-polyfill';
 import { RuleSource } from '@rrulenet/core/engine';
 import { RRule, RRuleSet, rrulestr } from '../dist/index.js';
 
@@ -78,4 +77,19 @@ test('a standalone exact DTSTART preserves the second passage on export', () => 
   set.dtstart(second);
   set.rdate(second);
   assert.deepEqual(rrulestr(set.toString()).all(), [second]);
+});
+
+test('classic set queries distinguish both native passages while returning Date values', () => {
+  const first = Temporal.ZonedDateTime.from('2026-10-25T02:30:00.123+02:00[Europe/Paris]');
+  const second = first.add({ hours: 1 });
+  const a = new Date(first.epochMilliseconds);
+  const b = new Date(second.epochMilliseconds);
+  const set = new RRuleSet();
+  set.rdate(a);
+  set.rdate(b);
+  assert.deepEqual(set.between(a, b, true), [a, b]);
+  assert.deepEqual(set.after(a), b);
+  assert.deepEqual(set.before(b), a);
+  set.exdate(a);
+  assert.deepEqual(set.all(), [b]);
 });
