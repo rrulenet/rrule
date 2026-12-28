@@ -203,6 +203,11 @@ function run(query = null) {
   showMessage('implicit-start', request.implicitStart ? `Using ${request.text.split('\n')[0]} as the start.` : '');
   const limit = Number(byId('maximum').value) || defaultLimit;
   byId('snippet').textContent = snippet(request.text, limit);
+  if (!globalThis.Temporal) {
+    resetPreview('');
+    showMessage('error', 'To preview this rule, use a browser with native Temporal support.');
+    return;
+  }
   const worker = new Worker(new URL('./engine.js', import.meta.url), { type: 'module' });
   state.worker = worker;
   byId('cancel').hidden = false;

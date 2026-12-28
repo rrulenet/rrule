@@ -5,6 +5,10 @@ supports each frequency, DTSTART, COUNT or UNTIL, week starts, date and time
 selectors, calendar extensions, and date exceptions. Use **RRULE text** for
 multi-rule sets and syntax outside the builder.
 
+Use Node.js 26 or later for the build and a browser with native Temporal
+for previews. The Hebrew New Year preset shows how clock selectors override
+the start time on the first day of Tishri.
+
 ## Run locally
 
 From this directory:

@@ -39,6 +39,13 @@ test('curated presets demonstrate stable contract cases', () => {
   assert(days(preview(fixture('school-days'))).includes('2026-09-21'));
 });
 
+test('Hebrew New Year uses the selected UTC time instead of the start time', () => {
+  const result = preview(fixture('hebrew-new-year'));
+  assert.deepEqual(result.occurrences.map(value => value.utc), [
+    '2027-10-02T09:00:00.000Z', '2028-09-21T09:00:00.000Z', '2029-09-10T09:00:00.000Z',
+  ]);
+});
+
 test('month-end billing and numbered weeks retain dates across calendar boundaries', () => {
   assert.deepEqual(days(preview(fixture('month-end-billing'), { limit: 4 })),
     ['2026-01-31', '2026-02-28', '2026-03-31', '2026-04-30']);

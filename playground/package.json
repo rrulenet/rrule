@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -13,9 +13,8 @@
     "test:browser": "node --test test/browser/*.test.mjs"
   },
   "dependencies": {
-    "@rrulenet/core": "0.2.5",
-    "@rrulenet/rrule": "0.2.5",
-    "temporal-polyfill": "1.0.9"
+    "@rrulenet/core": "0.3.0",
+    "@rrulenet/rrule": "0.3.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

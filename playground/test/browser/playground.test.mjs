@@ -21,7 +21,7 @@ function browser(...args) {
 }
 
 function evaluate(expression) {
-  return JSON.parse(browser('eval', `JSON.stringify(${expression})`));
+  return JSON.parse(browser('eval', expression));
 }
 
 function waitFor(expression) {
@@ -60,8 +60,25 @@ test('loads the published engine and its default preset', async () => {
   assert.match(browser('get', 'text', '#results li:first-child'), /17:00:00/);
   assert.equal(browser('get', 'text', '#engine-version'), `@rrulenet/rrule ${manifest.dependencies['@rrulenet/rrule']}`);
   const metadata = await (await fetch(new URL('versions.json', url))).json();
-  assert.deepEqual(Object.keys(metadata.installation), ['@rrulenet/core', '@rrulenet/rrule', 'temporal-polyfill']);
+  assert.deepEqual(Object.keys(metadata.installation), ['@rrulenet/core', '@rrulenet/rrule']);
   assert.equal((await fetch(new URL('engine-temporal.js', url))).status, 404);
+});
+
+test('renders the Hebrew New Year preset at the selected time', () => {
+  browser('open', new URL('?example=hebrew-new-year', url).href);
+  waitFor("document.querySelectorAll('#results li').length === 3");
+  assert.equal(browser('get', 'text', '#zone-label'), 'UTC');
+  assert.deepEqual(evaluate("Array.from(document.querySelectorAll('#results time'), item => item.dateTime)"), [
+    '2027-10-02T09:00:00.000Z', '2028-09-21T09:00:00.000Z', '2029-09-10T09:00:00.000Z',
+  ]);
+});
+
+test('explains the runtime requirement when Temporal is unavailable', () => {
+  browser('open', url.href);
+  browser('eval', "Object.defineProperty(globalThis, 'Temporal', { value: undefined }); true");
+  browser('click', '#run');
+  waitFor("document.querySelector('#error').textContent.includes('native Temporal')");
+  assert.equal(evaluate("document.querySelectorAll('#results li').length"), 0);
 });
 
 test('edits all-day exceptions and preserves them between editor modes', () => {
