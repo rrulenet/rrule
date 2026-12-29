@@ -94,6 +94,19 @@ test('edits all-day exceptions and preserves them between editor modes', () => {
   assert.match(browser('get', 'value', '[name="exceptions"]'), /EXDATE;VALUE=DATE:20260909/);
 });
 
+test('changing the description language preserves subdaily seconds', () => {
+  const link = new URL(url);
+  link.searchParams.set('rrule', 'DTSTART:20260414T000000Z\nRRULE:FREQ=HOURLY;BYMINUTE=15;BYSECOND=10,40;COUNT=2');
+  browser('open', link.href);
+  waitFor("document.querySelector('#description').textContent.includes('at minute 15 and at second 10 and 40')");
+  browser('select', '#language', 'fr');
+  waitFor("document.querySelector('#description').textContent.includes('à la minute 15 et à la seconde 10 et 40')");
+  assert.deepEqual(evaluate("Array.from(document.querySelectorAll('#results time'), item => item.dateTime)"), [
+    '2026-04-14T00:15:10.000Z', '2026-04-14T00:15:40.000Z',
+  ]);
+  assert.equal(browser('is', 'visible', '#partial-description'), 'false');
+});
+
 test('opens direct RRULE input from a URL and shares it again', () => {
   const rule = 'DTSTART;TZID="+05:30":20260101T090000\nRRULE:FREQ=DAILY;COUNT=2';
   const link = new URL(url);

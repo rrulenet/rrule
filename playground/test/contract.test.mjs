@@ -39,6 +39,16 @@ test('curated presets demonstrate stable contract cases', () => {
   assert(days(preview(fixture('school-days'))).includes('2026-09-21'));
 });
 
+test('the builder preserves each selected second in the preview and description', () => {
+  const text = 'DTSTART:20260414T000000Z\nRRULE:FREQ=HOURLY;BYMINUTE=15;BYSECOND=10,40;COUNT=2';
+  const rule = fromBuilder(toBuilder(text));
+  const result = preview(rule);
+  assert.deepEqual(result.occurrences.map(value => value.time), ['00:15:10', '00:15:40']);
+  assert.equal(result.exactDescription, true);
+  assert.match(result.description, /at minute 15 and at second 10 and 40/);
+  assert.match(preview(rule, { locale: 'fr' }).description, /à la minute 15 et à la seconde 10 et 40/);
+});
+
 test('Hebrew New Year uses the selected UTC time instead of the start time', () => {
   const result = preview(fixture('hebrew-new-year'));
   assert.deepEqual(result.occurrences.map(value => value.utc), [
