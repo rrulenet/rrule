@@ -236,7 +236,7 @@ export class RRuleSet extends RRule {
     if (!this._rrule.length && this._dtstart) {
       parts.push(this.dtstartDate
         ? `DTSTART;VALUE=DATE:${formatRfcDate(this.dtstartDate)}`
-        : renderDateProperty('DTSTART', this._dtstart, this.tzid() ?? undefined));
+        : renderDateList('DTSTART', [this._dtstart], this.tzid() ?? undefined));
     }
 
     for (const rule of this._rrule) {
@@ -328,19 +328,7 @@ function toCompactUtc(date: Date) {
   return date.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
 }
 
-function renderDateProperty(kind: 'DTSTART' | 'RDATE' | 'EXDATE', date: Date, tzid?: string) {
-  if (date.getUTCMilliseconds()) throw new RangeError('RFC 5545 cannot preserve fractional seconds');
-  if (tzid) {
-    const local = dateToZdt(date, tzid);
-    if (local.toPlainDateTime().toZonedDateTime(tzid).epochNanoseconds !== local.epochNanoseconds) tzid = 'UTC';
-  }
-  const isUtc = !tzid || tzid.toUpperCase() === 'UTC';
-  const header = isUtc ? `${kind}:` : `${kind};TZID=${tzid}:`;
-  if (isUtc) return `${header}${toCompactUtc(date)}`;
-  return `${header}${dateToZdt(date, tzid ?? 'UTC').toString({ smallestUnit: 'second' }).replace(/[-:]/g, '').slice(0, 15)}`;
-}
-
-function renderDateList(kind: 'RDATE' | 'EXDATE', dates: Date[], tzid?: string) {
+function renderDateList(kind: 'DTSTART' | 'RDATE' | 'EXDATE', dates: Date[], tzid?: string) {
   let resolvedTzid = tzid ?? 'UTC';
   if (dates.some(date => date.getUTCMilliseconds())) throw new RangeError('RFC 5545 cannot preserve fractional seconds');
   if (dates.some(date => {
@@ -348,7 +336,8 @@ function renderDateList(kind: 'RDATE' | 'EXDATE', dates: Date[], tzid?: string) 
     return local.toPlainDateTime().toZonedDateTime(resolvedTzid).epochNanoseconds !== local.epochNanoseconds;
   })) resolvedTzid = 'UTC';
   const isUtc = resolvedTzid.toUpperCase() === 'UTC';
-  const header = isUtc ? `${kind}:` : `${kind};TZID=${resolvedTzid}:`;
+  const parameter = resolvedTzid.includes(':') ? `"${resolvedTzid}"` : resolvedTzid;
+  const header = isUtc ? `${kind}:` : `${kind};TZID=${parameter}:`;
   if (isUtc) {
     return `${header}${dates.map((date) => toCompactUtc(date)).join(',')}`;
   }
