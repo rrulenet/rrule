@@ -13,8 +13,8 @@
     "test:browser": "node --test test/browser/*.test.mjs"
   },
   "dependencies": {
-    "@rrulenet/core": "0.3.1",
-    "@rrulenet/rrule": "0.3.1"
+    "@rrulenet/core": "0.3.2",
+    "@rrulenet/rrule": "0.3.2"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
