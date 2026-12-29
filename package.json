@@ -37,11 +37,11 @@
   },
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "build": "tsdown --config tsdown.config.ts",
     "test": "npm run build && node --test test/**/*.test.js",
     "coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=dist/**/*.js --test test/**/*.test.js",
     "coverage:badge": "node scripts/write-coverage-badge.mjs coverage-output.txt badges/coverage.json",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -p tsconfig.json",
     "perf": "npm run build && node perf/perf.mjs",
     "playground:build": "npm --prefix playground run build --workspaces=false",
     "playground:preview": "npm --prefix playground run preview --workspaces=false"
@@ -51,6 +51,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "tsdown": "^0.23.13",
     "typescript": "7.1.2"
   },
   "engines": {

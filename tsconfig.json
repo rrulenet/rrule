@@ -4,23 +4,8 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "strict": true,
-    "declaration": true,
-    "sourceMap": true,
-    "inlineSources": false,
-    "outDir": "dist",
-    "rootDir": "src",
+    "noEmit": true,
     "skipLibCheck": true
   },
-  "include": [
-    "src/index.ts",
-    "src/RRule.ts",
-    "src/RRuleSet.ts",
-    "src/SetAlgebra.ts",
-    "src/rrulestr.ts",
-    "src/types.ts",
-    "src/weekday.ts",
-    "src/dateutil.ts",
-    "src/internal/parseText.ts",
-    "src/internal/text.ts"
-  ]
+  "include": ["src/**/*.ts"]
 }

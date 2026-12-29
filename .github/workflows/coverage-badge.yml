@@ -12,6 +12,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
+      - 'tsdown.config.ts'
       - 'scripts/write-coverage-badge.mjs'
       - '.github/workflows/coverage-badge.yml'
       - 'playground/**'

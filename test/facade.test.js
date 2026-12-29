@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as rrule from '../dist/index.js';
+import { SetAlgebra } from '@rrulenet/core';
+import { getToTextLocale, listToTextLocales, registerToTextLocale } from '@rrulenet/core/text';
+
+test('the public entry point shares the core classes and locale registry', async () => {
+  const api = await import('@rrulenet/rrule');
+  assert.equal(api, rrule);
+  assert.equal(api.SetAlgebra, SetAlgebra);
+  assert.equal(api.getToTextLocale, getToTextLocale);
+  assert.equal(api.listToTextLocales, listToTextLocales);
+  assert.equal(api.registerToTextLocale, registerToTextLocale);
+});
 
 test('rrule facade: native API is not exported', () => {
   assert.equal('temporal' in rrule, false);
