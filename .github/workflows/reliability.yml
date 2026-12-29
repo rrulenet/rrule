@@ -31,6 +31,13 @@ jobs:
       - run: npm run build
       - name: Check declarations for ES2022 consumers
         if: matrix.timezone == 'UTC'
-        run: node_modules/.bin/tsc --ignoreConfig --strict --noEmit --target es2022 --module nodenext dist/index.d.ts
+        run: |
+          tsc=node_modules/.bin/tsc
+          if [[ "${{ matrix.runtime }}" == minimum ]]; then
+            npm install --prefix "$RUNNER_TEMP/consumer" --ignore-scripts --no-save typescript@6.0.3
+            tsc="$RUNNER_TEMP/consumer/node_modules/.bin/tsc"
+          fi
+          "$tsc" --version
+          "$tsc" --ignoreConfig --strict --noEmit --target es2022 --module nodenext dist/index.d.ts
       - name: Test compiled artifacts with native Temporal
         run: node --test test/*.test.js
