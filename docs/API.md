@@ -77,6 +77,20 @@ console.log(rule.toText());
 // every month on the 1st and 15th day of the month at 9 AM UTC for 4 times
 ```
 
+#### English start dates
+
+`RRule.parseText()` returns rule options. `RRule.fromText()` constructs the rule.
+Both accept `starts on` and `starting from` followed by an English date such as
+`January 1, 2025`. The start date sets the lower bound at midnight UTC. An
+`at` clause selects the occurrence time. Missing, impossible or duplicate
+start dates in these clauses raise an error.
+
+```js
+const rule = RRule.fromText('every day starts on January 1, 2025 at 9 AM UTC for 2 times');
+console.log(rule.all().map(date => date.toISOString()));
+// ['2025-01-01T09:00:00.000Z', '2025-01-02T09:00:00.000Z']
+```
+
 ### `RRuleSet`
 
 ```js
