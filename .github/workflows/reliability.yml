@@ -14,6 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        runtime: [minimum, development]
         timezone: [UTC, America/New_York, Pacific/Kiritimati]
     runs-on: ubuntu-latest
     env:
@@ -22,7 +23,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version: ${{ matrix.runtime == 'minimum' && '26.5.0' || '' }}
+          node-version-file: ${{ matrix.runtime == 'development' && '.nvmrc' || '' }}
           cache: npm
       - run: npm ci --ignore-scripts --workspaces=false
       - run: npm run typecheck
