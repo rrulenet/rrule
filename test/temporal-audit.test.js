@@ -96,3 +96,14 @@ test('classic Gregorian SKIP includes spillover at UNTIL and merges times before
   assert.deepEqual(forward.all(() => true), expected);
   assert.deepEqual(forward.all(), expected);
 });
+
+test('classic round trips preserve RSCALE month days and weekday intersections', () => {
+  const text = 'DTSTART:20250101T091523Z\nRRULE:FREQ=YEARLY;RSCALE=HEBREW;BYMONTH=1;BYMONTHDAY=1,2,3;BYDAY=TU;UNTIL=20251231T235959Z';
+  for (const clock of ['', ';BYHOUR=9']) {
+    const rule = rrulestr(text + clock);
+    assert.equal(rule.toString(), text + clock);
+  }
+  const timed = rrulestr(text + ';BYHOUR=9,17');
+  assert.deepEqual(rrulestr(timed.toString()).all().map(date => date.toISOString()),
+    ['2025-09-23T09:15:23.000Z', '2025-09-23T17:15:23.000Z']);
+});
